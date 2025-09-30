@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  mcp-math-java:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: openwebui-mcp-math-server:latest
+    container_name: mcp-math-java
+    stdin_open: true
+    tty: true
+    # Stdio server for MCP communication (used by OpenWebUI's mcpo)
+    command: ["node", "dist/index.js"]
+    networks:
+      - mcp_net
+    restart: unless-stopped
+
+networks:
+  mcp_net:
+    driver: bridge

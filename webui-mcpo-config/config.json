@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "math-java-tools": {
+      "command": "node",
+      "args": ["/app/MCP_Server/dist/index.js"],
+      "cwd": "/app/MCP_Server"
+    }
+  }
+}

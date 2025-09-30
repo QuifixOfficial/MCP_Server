@@ -1,0 +1,14 @@
+services:
+  mcpo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: webui-mcpo-with-nodejs:latest
+    container_name: webui-mcpo
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./mcpo:/opt/mcpo
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
